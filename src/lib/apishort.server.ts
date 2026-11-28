@@ -37,6 +37,7 @@ export async function apishortRequest(
       headers: { "X-API-Key": apiKey, Accept: "application/json" },
       signal: controller.signal,
     });
+    if (res.status === 429) throw new Error("Quota APIShort atteint pour aujourd'hui (429)");
     if (!res.ok) throw new Error(`APIShort HTTP ${res.status}`);
     return await res.json();
   } finally {
